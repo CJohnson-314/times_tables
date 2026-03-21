@@ -38,11 +38,21 @@ print("Enter the number of questions in the quiz \nOr enter 'stats' to see your 
 setup = input("Enter your choice: ")
 if setup == 'stats':
     with open(user_file, 'r') as f:
-        print(f.read())
+        data = f.read()
+    parsed_data = json.loads(data)
+    total = sum(r['total'] for r in parsed_data if r['total'])
+    score = sum(r['score'] for r in parsed_data if r["score"])
+    total_time = sum(r['total_time'] for r in parsed_data if r['total_time'])
+    print(f"Total questions: {total}")
+    print(f"Correct answers: {score}")
+    print(f"Percentage correct: {round(score / total * 100, 2)}%")
+    print(f"Total time spent playing: {datetime.timedelta(seconds=total_time)}")
+
+
 else:
     full_results = []
 # Ask the questions and record results
-    for question in generate_questions(setup):
+    for question in generate_questions(int(setup)):
         start = time.time()
         print(str(question[0]) + ' x ' + str(question[1]))
         x = input()
